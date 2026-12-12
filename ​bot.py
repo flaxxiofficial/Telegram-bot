@@ -16,6 +16,17 @@ def normalize_url(db_url: str, path: str) -> str:
     return f"{base}/.json"
 
 
+async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    await update.message.reply_text(
+        "Bot live hai.\n"
+        "Commands:\n"
+        "/get [path]\n"
+        "/patch <path> <json_object>\n"
+        "/put <path> <json_value>\n"
+        "/delete <path>"
+    )
+
+
 async def patch_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if len(context.args) < 2:
         await update.message.reply_text("Usage: /patch <path> <json_object>")
@@ -77,6 +88,7 @@ async def get_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 def main() -> None:
     app = ApplicationBuilder().token(BOT_TOKEN).build()
+    app.add_handler(CommandHandler("start", start_cmd))
     app.add_handler(CommandHandler("get", get_cmd))
     app.add_handler(CommandHandler("patch", patch_cmd))
     app.add_handler(CommandHandler("put", put_cmd))
